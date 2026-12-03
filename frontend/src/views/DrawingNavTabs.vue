@@ -30,5 +30,6 @@ const tabs = [
   { name: 'templates', label: '模板配置' },
   { name: 'floor-groups', label: '楼层分组' },
   { name: 'base-config', label: '基础配置' },
+  { name: 'guide', label: '使用说明' },
 ];
 </script>

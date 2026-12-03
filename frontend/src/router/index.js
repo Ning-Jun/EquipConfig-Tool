@@ -37,6 +37,11 @@ const routes = [
     name: 'floor-detail',
     component: () => import('@/views/FloorDetailView.vue'),
   },
+  {
+    path: '/guide',
+    name: 'guide',
+    component: () => import('@/views/GuideView.vue'),
+  },
 ];
 
 const router = createRouter({
