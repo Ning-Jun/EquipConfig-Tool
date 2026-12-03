@@ -25,6 +25,7 @@
         <li>每个空间图形设置<b>唯一 id</b>（如 <code class="fp-code">room-101</code>），作为空间标识贯穿配置 JSON</li>
         <li>中庭、天井等洞口用带洞 path 表达，自动识别</li>
         <li>建议 1 SVG 单位 ≈ 1 米，失真可在编辑器内用缩放 / 层间距校正</li>
+        <li>仓库自带演示文件 <code class="fp-code">examples/9-3-30F.svg</code>，可直接上传体验（无 id 时自动生成 shape-N）</li>
       </ul>
       <pre class="fp-pre">&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60"&gt;
   &lt;path id="room-101" fill="#dbeafe" d="M0,0 L45,0 L45,55 L0,55 Z"/&gt;

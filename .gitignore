@@ -17,6 +17,7 @@ server/uploads/
 node_modules/
 dist/
 *.local
+vite.config.js.timestamp-*.mjs
 
 # Logs
 *.log
