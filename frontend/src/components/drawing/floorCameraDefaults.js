@@ -1,0 +1,7 @@
+export const DEFAULT_FLOOR_CAMERA_SOURCE_LEVEL = 19;
+
+export const DEFAULT_FLOOR_CAMERA_STATE = {
+  position: { x: -0.10596244702448633, y: 198.46210147152613, z: 31.125738754295167 },
+  target: { x: 0, y: 142.3563317634479, z: 0 },
+  zoom: 1,
+};
