@@ -25,6 +25,15 @@ async def _save_upload(file: UploadFile, filename: str) -> str:
     return filename
 
 
+def _remove_file(path: str) -> None:
+    """尽力删除本地文件；失败不阻断数据库操作。"""
+    try:
+        if os.path.exists(path):
+            os.remove(path)
+    except (OSError, SystemExit, RuntimeError):
+        pass
+
+
 def _fetch_template(conn, template_id):
     row = conn.execute("SELECT * FROM templates WHERE id = ?", (template_id,)).fetchone()
     if row is None:
@@ -210,9 +219,7 @@ def delete_template(template_id: str):
             )
         for path in (row["storage_path"], row["labeled_diagram_path"]):
             if path:
-                file_path = os.path.join(TEMPLATE_UPLOAD_DIR, path)
-                if os.path.exists(file_path):
-                    os.remove(file_path)
+                _remove_file(os.path.join(TEMPLATE_UPLOAD_DIR, path))
         conn.execute("DELETE FROM templates WHERE id = ?", (template_id,))
         return {"ok": True}
 
@@ -230,9 +237,7 @@ async def replace_template(template_id: str, file: UploadFile = File(...), rooms
             (storage_name, rooms_json, now_str(), template_id),
         )
         if old_storage and old_storage != storage_name:
-            old_path = os.path.join(TEMPLATE_UPLOAD_DIR, old_storage)
-            if os.path.exists(old_path):
-                os.remove(old_path)
+            _remove_file(os.path.join(TEMPLATE_UPLOAD_DIR, old_storage))
         row = conn.execute("SELECT * FROM templates WHERE id = ?", (template_id,)).fetchone()
         return template_to_dict(row)
 
@@ -250,9 +255,7 @@ async def upload_labeled_diagram(template_id: str, file: UploadFile = File(...))
         with open(path, "wb") as fp:
             fp.write(content)
         if row["labeled_diagram_path"] and row["labeled_diagram_path"] != diagram_name:
-            old_path = os.path.join(TEMPLATE_UPLOAD_DIR, row["labeled_diagram_path"])
-            if os.path.exists(old_path):
-                os.remove(old_path)
+            _remove_file(os.path.join(TEMPLATE_UPLOAD_DIR, row["labeled_diagram_path"]))
         conn.execute(
             "UPDATE templates SET labeled_diagram_path = ?, updated_at = ? WHERE id = ?",
             (diagram_name, now_str(), template_id),
